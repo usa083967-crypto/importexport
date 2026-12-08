@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Import Export Trade of Pakistan | Live Dashboard</title>
+<meta name="description" content="Import Export Trade of Pakistan: live import and export analytics, trade balance, composition, forecasts, what-if simulator and an Urdu/English trade assistant. Neural Friend Group, The Socrates Technology, Chunian.">
+<meta name="theme-color" content="#07050f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pak Trade">
+<meta property="og:title" content="Import Export Trade of Pakistan">
+<meta property="og:description" content="Understanding Pakistan's global trade since 1947: live data, forecasts, simulator and AI assistant.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="offlineBanner" class="offline-banner" hidden>You are offline. Showing the last saved data.</div>
+
+<!-- Mobile top bar -->
+<header class="topbar">
+  <button id="menuBtn" class="icon-btn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <div class="brand-mini"><img src="icons/icon.svg" alt="" width="28" height="28"> Import Export Trade</div>
+  <span id="statusPillMobile" class="pill">Loading…</span>
+</header>
+<div id="scrim" class="scrim"></div>
+
+<!-- Sidebar -->
+<aside id="sidebar" class="sidebar">
+  <a href="#home" class="brand">
+    <img src="icons/icon.svg" alt="" width="40" height="40">
+    <div><strong>Import Export</strong><span>Trade of Pakistan</span></div>
+  </a>
+  <nav>
+    <a href="#home" data-sec="home"><i>⌂</i> Home</a>
+    <a href="#dashboard" data-sec="dashboard"><i>▦</i> Dashboard</a>
+    <a href="#compare" data-sec="compare"><i>⇄</i> Compare years</a>
+    <a href="#composition" data-sec="composition"><i>◎</i> Products</a>
+    <a href="#history" data-sec="history"><i>⌛</i> History 1947–now</a>
+    <a href="#forecast" data-sec="forecast"><i>✦</i> AI Forecast</a>
+    <a href="#whatif" data-sec="whatif"><i>⚖</i> What-if</a>
+    <a href="#data" data-sec="data"><i>▤</i> Data &amp; reports</a>
+    <a href="#about" data-sec="about"><i>★</i> About project</a>
+  </nav>
+  <div class="side-foot">
+    <span id="statusPill" class="pill">Loading…</span>
+    <button id="installBtn" class="btn gold small" hidden>Install app</button>
+    <small>Neural Friend Group<br>The Socrates Technology, Chunian</small>
+  </div>
+</aside>
+
+<main class="main">
+
+<div class="dtop">
+  <form class="dsearch" id="dSearch" role="search">
+    <span aria-hidden="true">⌕</span>
+    <input id="dSearchInput" type="search" inputmode="numeric" placeholder="Search a year (e.g. 2015) and press Enter…" aria-label="Search a year in the data table">
+  </form>
+  <span id="statusPillTop" class="pill">Loading…</span>
+  <button id="installBtnTop" class="dbtn" hidden>Install app</button>
+  <a href="#data" class="dbtn">↗ View reports</a>
+</div>
+
+<!-- ============ HOME ============ -->
+<section id="home" class="hero">
+  <canvas id="netCanvas" aria-hidden="true"></canvas>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">LIVE DATA · AI FORECAST · WORKS OFFLINE</span>
+      <h1 class="title" aria-label="Import Export Trade of Pakistan">
+        <span class="w" style="--d:0">Import</span>
+        <span class="w" style="--d:1">Export</span><span class="brk" aria-hidden="true"></span>
+        <span class="w" style="--d:2">Trade</span>
+        <span class="w ai" style="--d:3">of Pakistan</span>
+      </h1>
+      <p class="sub">Understanding Pakistan's Global Trade Since 1947</p>
+      <p class="sub-ur" lang="ur" dir="rtl">پاکستان کی عالمی تجارت کو سمجھیں</p>
+      <div class="cta">
+        <a href="#dashboard" class="btn gold">Explore Dashboard →</a>
+        <button class="btn ghost" id="openChatHero">Ask the AI Assistant</button>
+      </div>
+      <div class="hero-stats" id="heroStats">
+        <div class="hs"><span>Exports</span><b class="sk">—</b></div>
+        <div class="hs"><span>Imports</span><b class="sk">—</b></div>
+        <div class="hs"><span>Trade balance</span><b class="sk">—</b></div>
+      </div>
+      <p class="hero-note" id="heroNote"></p>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 640 440" class="scene" role="img">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0b45"/><stop offset="1" stop-color="#3b1a8f"/></linearGradient>
+          <linearGradient id="sea1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity=".85"/><stop offset="1" stop-color="#0f0a24"/></linearGradient>
+          <linearGradient id="sea2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".9"/><stop offset="1" stop-color="#1a0b45"/></linearGradient>
+          <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1245"/><stop offset="1" stop-color="#07050f"/></linearGradient>
+          <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f5d0fe"/><stop offset=".6" stop-color="#c084fc"/><stop offset="1" stop-color="#c084fc" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="640" height="440" rx="28" fill="url(#sky)"/>
+        <g class="stars" fill="#fff">
+          <circle cx="60" cy="50" r="1.5"/><circle cx="140" cy="90" r="1"/><circle cx="230" cy="40" r="1.4"/><circle cx="330" cy="75" r="1"/>
+          <circle cx="430" cy="38" r="1.5"/><circle cx="520" cy="95" r="1"/><circle cx="580" cy="55" r="1.4"/><circle cx="90" cy="150" r="1"/>
+        </g>
+        <circle cx="470" cy="150" r="90" fill="url(#sun)" class="sun"/>
+        <g class="cloud c1" fill="#fff" opacity=".12"><ellipse cx="120" cy="120" rx="60" ry="14"/><ellipse cx="160" cy="112" rx="40" ry="12"/></g>
+        <g class="cloud c2" fill="#fff" opacity=".1"><ellipse cx="420" cy="80" rx="70" ry="13"/><ellipse cx="460" cy="73" rx="42" ry="11"/></g>
+        <!-- port crane -->
+        <g stroke="#c084fc" stroke-width="4" fill="none" opacity=".9">
+          <path d="M70 330 V190 H190 M70 190 L110 150 H230 M190 190 V330 M120 190 V150"/>
+          <path d="M215 150 V215" stroke-width="2"/>
+        </g>
+        <rect x="205" y="215" width="22" height="16" fill="#8b5cf6"/>
+        <!-- ship (bobbing) -->
+        <g class="ship">
+          <!-- containers -->
+          <g>
+            <rect x="190" y="236" width="52" height="26" rx="2" fill="#c084fc"/><rect x="244" y="236" width="52" height="26" rx="2" fill="#8b5cf6"/>
+            <rect x="298" y="236" width="52" height="26" rx="2" fill="#f1ecff"/><rect x="352" y="236" width="52" height="26" rx="2" fill="#c084fc"/>
+            <rect x="406" y="236" width="52" height="26" rx="2" fill="#7c3aed"/>
+            <rect x="217" y="209" width="52" height="26" rx="2" fill="#7c3aed"/><rect x="271" y="209" width="52" height="26" rx="2" fill="#c084fc"/>
+            <rect x="325" y="209" width="52" height="26" rx="2" fill="#f1ecff"/><rect x="379" y="209" width="52" height="26" rx="2" fill="#8b5cf6"/>
+            <rect x="244" y="182" width="52" height="26" rx="2" fill="#f1ecff"/><rect x="298" y="182" width="52" height="26" rx="2" fill="#7c3aed"/>
+            <rect x="352" y="182" width="52" height="26" rx="2" fill="#c084fc"/>
+            <g stroke="#07050f" stroke-opacity=".35" stroke-width="1.5">
+              <path d="M200 236v26M210 236v26M254 236v26M264 236v26M308 236v26M318 236v26M362 236v26M372 236v26M416 236v26M426 236v26"/>
+            </g>
+          </g>
+          <!-- bridge -->
+          <rect x="474" y="196" width="46" height="66" rx="3" fill="#f1ecff"/>
+          <rect x="482" y="205" width="30" height="8" fill="#7c3aed"/><rect x="482" y="219" width="30" height="8" fill="#7c3aed"/>
+          <rect x="492" y="176" width="14" height="20" fill="#c084fc"/>
+          <!-- hull -->
+          <path d="M150 262 H540 L508 318 Q500 330 482 330 H196 Q176 330 168 316 Z" fill="url(#hull)" stroke="#c084fc" stroke-width="2"/>
+          <rect x="164" y="300" width="364" height="4" fill="#c084fc" opacity=".85"/>
+          <text x="330" y="291" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#c084fc">IMPORT · EXPORT · PAKISTAN</text>
+        </g>
+        <!-- waves -->
+        <g class="wave w1"><path d="M-60 322 q40 -18 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 V440 H-60Z" fill="url(#sea1)" opacity=".75"/></g>
+        <g class="wave w2"><path d="M-60 340 q40 -16 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 V440 H-60Z" fill="url(#sea2)"/></g>
+      </svg>
+      <div class="float-card fc1"><span>Live data</span><b>World Bank</b></div>
+      <div class="float-card fc2"><span>AI Forecast</span><b>Trend models</b></div>
+      <div class="float-card fc3"><span>Assistant</span><b>اردو · English</b></div>
+    </div>
+  </div>
+  <a href="#dashboard" class="scroll-hint" aria-label="Scroll to dashboard">⌄</a>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section id="dashboard" class="sec">
+  <div class="sec-head reveal">
+    <span class="eyebrow">DASHBOARD</span>
+    <h2>Welcome back! Pakistan's trade at a glance</h2>
+    <p>Every number comes from live World Bank data. Where a value does not exist, you will see <em>Data Not Available</em>.</p>
+  </div>
+
+  <div class="filters card reveal" id="filters">
+    <label>Trade basis
+      <select id="selBasis"><option value="merch">Merchandise (goods)</option><option value="gs">Goods &amp; services</option></select></label>
+    <label>Currency
+      <select id="selCur"><option value="USD">US dollars (USD)</option><option value="PKR">Pak rupees (PKR)</option></select></label>
+    <label>Year
+      <select id="selYear"></select></label>
+    <label>From
+      <select id="selFrom"></select></label>
+    <label>To
+      <select id="selTo"></select></label>
+    <label>Show
+      <select id="selFlow"><option value="both">Imports &amp; exports</option><option value="exp">Exports only</option><option value="imp">Imports only</option></select></label>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="grid2">
+    <div class="card chart-card reveal">
+      <div class="ch-head"><h3>Exports vs imports over time</h3><button class="dl" data-dl="trend">⭳ PNG</button></div>
+      <div class="legend" id="lgTrend"></div>
+      <div class="cwrap"><canvas id="chTrend" data-h="340"></canvas></div>
+    </div>
+    <div class="card chart-card reveal">
+      <div class="ch-head"><h3>Trade balance (surplus / deficit)</h3><button class="dl" data-dl="balance">⭳ PNG</button></div>
+      <div class="legend"><span><i style="background:#34d399"></i>Surplus</span><span><i style="background:#f87171"></i>Deficit</span></div>
+      <div class="cwrap"><canvas id="chBalance" data-h="340"></canvas></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card chart-card reveal">
+      <div class="ch-head"><h3>Year-on-year growth</h3><button class="dl" data-dl="growth">⭳ PNG</button></div>
+      <div class="legend"><span><i style="background:#c084fc"></i>Export growth</span><span><i style="background:#38bdf8"></i>Import growth</span></div>
+      <div class="cwrap"><canvas id="chGrowth" data-h="320"></canvas></div>
+    </div>
+    <div class="card chart-card reveal">
+      <div class="ch-head"><h3 id="ttYear">Selected year</h3><button class="dl" data-dl="year">⭳ PNG</button></div>
+      <div class="cwrap"><canvas id="chYear" data-h="320"></canvas></div>
+    </div>
+  </div>
+
+<div class="quick reveal">
+    <h3>Quick actions</h3>
+    <div class="qgrid">
+      <button class="qa" data-go="chat"><b>✦</b>Ask the AI assistant</button>
+      <a class="qa" href="#forecast"><b>📈</b>See the forecast</a>
+      <a class="qa" href="#whatif"><b>⚖</b>Run a what-if</a>
+      <a class="qa" href="#data"><b>⭳</b>Download data</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section id="compare" class="sec">
+  <div class="sec-head reveal">
+    <span class="eyebrow">COMPARE</span>
+    <h2>Compare trade in two different years</h2>
+  </div>
+  <div class="card reveal">
+    <div class="filters inline">
+      <label>First year <select id="cmpA"></select></label>
+      <label>Second year <select id="cmpB"></select></label>
+    </div>
+    <div class="grid2 tight">
+      <div class="cwrap"><canvas id="chCmp" data-h="320"></canvas></div>
+      <div id="cmpTable" class="table-wrap"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPOSITION ============ -->
+<section id="composition" class="sec">
+  <div class="sec-head reveal">
+    <span class="eyebrow">PRODUCTS</span>
+    <h2>What Pakistan sells and buys</h2>
+    <p>Shares of merchandise trade by product group (World Bank classification). Rice, textiles or country-wise values need extra datasets, which you can add from the <a href="#data">Data &amp; reports</a> section.</p>
+  </div>
+  <div class="filters card reveal"><label>Year <select id="compYear"></select></label></div>
+  <div class="grid2">
+    <div class="card chart-card reveal"><div class="ch-head"><h3>Export mix</h3><button class="dl" data-dl="donutX">⭳ PNG</button></div><div class="cwrap"><canvas id="chDonutX" data-h="300"></canvas></div><div class="legend wrap" id="lgDonutX"></div></div>
+    <div class="card chart-card reveal"><div class="ch-head"><h3>Import mix</h3><button class="dl" data-dl="donutM">⭳ PNG</button></div><div class="cwrap"><canvas id="chDonutM" data-h="300"></canvas></div><div class="legend wrap" id="lgDonutM"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="card chart-card reveal"><div class="ch-head"><h3>Export mix over time (%)</h3><button class="dl" data-dl="stackX">⭳ PNG</button></div><div class="cwrap"><canvas id="chStackX" data-h="300"></canvas></div></div>
+    <div class="card chart-card reveal"><div class="ch-head"><h3>Import mix over time (%)</h3><button class="dl" data-dl="stackM">⭳ PNG</button></div><div class="cwrap"><canvas id="chStackM" data-h="300"></canvas></div></div>
+  </div>
+  <div class="card reveal"><div id="compTable" class="table-wrap"></div></div>
+</section>
+
+<!-- ============ HISTORY ============ -->
+<section id="history" class="sec">
+  <div class="sec-head reveal">
+    <span class="eyebrow">HISTORY · 1947 TO TODAY</span>
+    <h2>Historical trade record</h2>
+    <p>The strip below shows every year since independence. Gold/blue years have data; grey years are <em>Data Not Available</em>: nothing is guessed or filled in.</p>
+  </div>
+  <div class="card reveal"><div class="strip-legend"><span><i class="s-ok"></i>World Bank data</span><span><i class="s-user"></i>Your CSV (unverified)</span><span><i class="s-na"></i>Data Not Available</span></div><div id="coverage" class="coverage"></div></div>
+  <div class="facts reveal" id="histFacts"></div>
+  <div class="grid2">
+    <div class="card chart-card reveal"><div class="ch-head"><h3>Average by decade</h3><button class="dl" data-dl="decade">⭳ PNG</button></div><div class="legend"><span><i style="background:#c084fc"></i>Exports</span><span><i style="background:#38bdf8"></i>Imports</span></div><div class="cwrap"><canvas id="chDecade" data-h="320"></canvas></div></div>
+    <div class="card reveal"><h3>Decade table</h3><div id="decadeTable" class="table-wrap"></div></div>
+  </div>
+</section>
+
+<!-- ============ FORECAST ============ -->
+<section id="forecast" class="sec">
+  <div class="sec-head reveal">
+    <span class="eyebrow">MACHINE LEARNING</span>
+    <h2>AI trend forecast</h2>
+    <p>The model is trained on older years and tested on the most recent years (chronological split, no shuffling). Forecasts are <strong>estimates, not facts</strong>.</p>
+  </div>
+  <div class="filters card reveal">
+    <label>Predict <select id="fcTarget"><option value="exp">Exports</option><option value="imp">Imports</option><option value="bal">Trade balance</option></select></label>
+    <label>Years ahead <select id="fcHorizon"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></label>
+  </div>
+  <div class="grid2">
+    <div class="card chart-card reveal">
+      <div class="ch-head"><h3>Actual vs predicted</h3><button class="dl" data-dl="forecast">⭳ PNG</button></div>
+      <div class="legend"><span><i style="background:#f1ecff"></i>Actual</span><span><i style="background:#38bdf8"></i>Model on test years</span><span><i style="background:#c084fc"></i>Forecast</span></div>
+      <div class="cwrap"><canvas id="chForecast" data-h="360"></canvas></div>
+    </div>
+    <div class="card reveal">
+      <h3>Model report</h3>
+      <div id="fcMetrics" class="metrics"></div>
+      <div class="note" id="fcNote"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT-IF ============ -->
+<section id="whatif" class="sec">
+  <div class="sec-head reveal">
+    <span class="eyebrow">SIMULATOR</span>
+    <h2>What if Pakistan changed its trade?</h2>
+    <p>Example: what if exports of manufactures rise by 20%? Results are <strong>hypothetical scenarios</strong>, not predictions.</p>
+  </div>
+  <div class="grid2">
+    <div class="card reveal">
+      <div class="form">
+        <label>Item
+          <select id="wiItem">
+            <option value="exp:total">Total exports</option><option value="imp:total">Total imports</option>
+            <option value="exp:Manf">Exports: Manufactures</option><option value="exp:Food">Exports: Food</option>
+            <option value="exp:Agri">Exports: Agricultural raw materials</option><option value="exp:Fuel">Exports: Fuel</option><option value="exp:Metal">Exports: Ores &amp; metals</option>
+            <option value="imp:Manf">Imports: Manufactures</option><option value="imp:Food">Imports: Food</option>
+            <option value="imp:Agri">Imports: Agricultural raw materials</option><option value="imp:Fuel">Imports: Fuel</option><option value="imp:Metal">Imports: Ores &amp; metals</option>
+          </select></label>
+        <label>Base year <select id="wiYear"></select></label>
+        <label>Change: <b id="wiPctOut">+20%</b>
+          <input type="range" id="wiPct" min="-50" max="100" value="20" step="1"></label>
+        <div class="base-box"><span>Current value (USD, from data)</span><b id="wiBase">—</b></div>
+      </div>
+      <p class="tiny">Product-group values are derived: group share (%) × total merchandise value. Pakistan's reported figures may differ.</p>
+    </div>
+    <div class="card chart-card reveal">
+      <div class="ch-head"><h3>Scenario result</h3><button class="dl" data-dl="whatif">⭳ PNG</button></div>
+      <div id="wiResult" class="wi-result"></div>
+      <div class="cwrap"><canvas id="chWhatif" data-h="260"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATA ============ -->
+<section id="data" class="sec">
+  <div class="sec-head reveal">
+    <span class="eyebrow">DATA &amp; REPORTS</span>
+    <h2>Data table, sources and downloads</h2>
+  </div>
+  <div class="card reveal">
+    <div class="toolbar">
+      <input id="dataSearch" type="search" placeholder="Search a year, e.g. 2015" aria-label="Search year">
+      <button class="btn gold small" id="btnCsv">⭳ Download CSV</button>
+      <button class="btn ghost small" id="btnPrint">🖨 Print / Save as PDF report</button>
+      <button class="btn ghost small" id="btnRefresh">⟳ Refresh live data</button>
+    </div>
+    <div class="table-wrap scroll"><table id="dataTable"><thead><tr><th>Year</th><th>Exports</th><th>Imports</th><th>Balance</th><th>Export growth</th><th>Import growth</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+    <p class="tiny" id="dataMeta"></p>
+  </div>
+  <div class="grid2">
+    <div class="card reveal">
+      <h3>Add your own data (CSV)</h3>
+      <p class="tiny">Use this for years the live data does not cover (for example 1947–1959 from PBS or SBP publications). Header: <code>year,exports_usd,imports_usd</code>. Values are in US dollars. Your rows are marked <em>unverified</em>, are stored only in this browser, and never overwrite World Bank values.</p>
+      <div class="toolbar"><input type="file" id="csvFile" accept=".csv,text/csv"><button class="btn ghost small" id="csvClear">Remove my CSV data</button></div>
+      <button class="btn ghost small" id="csvTemplate">⭳ Download CSV template</button>
+      <p id="csvMsg" class="tiny"></p>
+    </div>
+    <div class="card reveal">
+      <h3>Data sources &amp; quality</h3>
+      <ul class="src">
+        <li><b>World Bank, World Development Indicators</b> (live): merchandise and goods &amp; services trade, exchange rate, trade share of GDP, product-group shares. These figures are compiled by the World Bank from national and international sources and are shown as fetched; this project did not independently re-verify them.</li>
+        <li><b>Planned official sources:</b> Pakistan Bureau of Statistics, State Bank of Pakistan, Federal Board of Revenue, UN Comtrade (add via CSV).</li>
+        <li><b>Status labels:</b> World Bank = published figure · Your CSV = unverified · Missing = Data Not Available.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="sec">
+  <div class="sec-head reveal">
+    <span class="eyebrow">ABOUT THE PROJECT</span>
+    <h2>Import Export Trade of Pakistan</h2>
+    <p>Development of an AI-Powered Pakistan Import &amp; Export Intelligence, Historical Analysis and Prediction System (1947–Present).</p>
+  </div>
+  <div class="about-grid">
+    <div class="card reveal team-main">
+      <div class="crest">NF</div>
+      <h3>Neural Friend Group</h3>
+      <dl>
+        <dt>Group leader</dt><dd>Asma</dd>
+        <dt>Members</dt><dd>Musrat · Ayesha · Maria</dd>
+        <dt>Submitted to</dt><dd>Sir Yousaf Haroon Sheikh</dd>
+        <dt>Institution</dt><dd>The Socrates Technology, Chunian</dd>
+      </dl>
+    </div>
+    <div class="card reveal">
+      <h3>What this project does</h3>
+      <ul class="check">
+        <li>Live imports, exports and trade balance for Pakistan</li>
+        <li>Product-group analysis for imports and exports</li>
+        <li>Year-by-year history with honest "Data Not Available" gaps</li>
+        <li>AI trend forecast with chronological train/test evaluation</li>
+        <li>What-if simulator for economic scenarios</li>
+        <li>Urdu and English trade assistant (demo mode)</li>
+        <li>Installable PWA that keeps working offline</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>Team</h3>
+      <div class="people">
+        <div><span class="av">A</span><b>Asma</b><small>Group Leader</small></div>
+        <div><span class="av">M</span><b>Musrat</b><small>Member</small></div>
+        <div><span class="av">A</span><b>Ayesha</b><small>Member</small></div>
+        <div><span class="av">M</span><b>Maria</b><small>Member</small></div>
+      </div>
+    </div>
+  </div>
+  <footer class="foot">© <span id="yr"></span> Import Export Trade of Pakistan · Neural Friend Group · The Socrates Technology, Chunian · Data: World Bank WDI</footer>
+</section>
+</main>
+
+<!-- ============ CHAT ============ -->
+<button id="chatFab" class="chat-fab" aria-label="Open AI trade assistant"><span>💬</span></button>
+<div id="chatPanel" class="chat-panel" hidden>
+  <div class="chat-head">
+    <div><strong>Pakistan Trade AI Assistant</strong><small>DEMO MODE · answers come only from the data loaded in this page</small></div>
+    <button id="chatClose" class="icon-x" aria-label="Close chat">✕</button>
+  </div>
+  <div id="chatLog" class="chat-log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form id="chatForm" class="chat-form">
+    <input id="chatInput" autocomplete="off" placeholder="Ask in English or Urdu… / اردو میں پوچھیں" aria-label="Your question">
+    <button class="btn gold small" type="submit">Send</button>
+  </form>
+</div>
+
+<script src="js/charts.js"></script>
+<script src="js/data.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

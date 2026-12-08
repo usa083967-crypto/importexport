@@ -1,0 +1,21 @@
+IMPORT EXPORT TRADE OF PAKISTAN - Cloudflare par deploy karne ke steps
+=======================================================================
+
+1. dash.cloudflare.com kholen aur login karein.
+2. Left menu: "Workers & Pages" -> "Create" -> tab "Pages" -> "Upload assets".
+3. Project name likhein (misal: import-export-pakistan) -> "Create project".
+4. Is zip ko EXTRACT karein, phir extract hue folder ke andar ki saari files
+   (index.html, css, js, icons, sw.js, manifest.webmanifest, _headers) drag & drop karein.
+   Zaroori: index.html folder ke ROOT mein honi chahiye.
+5. "Deploy site" dabayen. Link milega: https://<project-name>.pages.dev
+6. Chrome mein link kholen. Phone par "Install app" / "Add to Home screen" se app ban jati hai.
+
+Update karna ho to: Pages project -> "Create new deployment" -> nayi files upload karein.
+
+Zaroori baatein
+- Pehli baar site internet ke saath kholein: data World Bank se live aata hai, phir
+  phone/laptop par save ho jata hai aur offline bhi chalta hai.
+- Jis saal ka data nahi, wahan "Data Not Available" likha aata hai (koi number banaya nahi jata).
+- World Bank data 1960 se shuru hota hai. 1947-1959 ke liye PBS/SBP ke official figures
+  "Data & reports" section ke CSV upload se add kiye ja sakte hain.
+- Chatbot "DEMO MODE" hai: sirf is page ke loaded data se jawab deta hai, real AI nahi.
